@@ -1,0 +1,6 @@
+PROXY_TOKEN=choose-a-strong-token
+GROQ_API_KEY=gsk_xxx
+CLOUDFLARE_ACCOUNT_ID=xxx
+CF_BROWSER_TOKEN=xxx
+SUPABASE_URL=https://xxx.supabase.co
+SUPABASE_SERVICE_KEY=xxx

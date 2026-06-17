@@ -1,0 +1,17 @@
+{
+  "name": "Hermes Agent",
+  "short_name": "Hermes",
+  "description": "Personal edge AI agent — memory + tools, runs on Cloudflare.",
+  "start_url": "/chat",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

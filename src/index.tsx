@@ -1,12 +1,21 @@
 import { Hono } from 'hono'
-import { renderer } from './renderer'
+import { cors } from 'hono/cors'
+import type { Bindings } from './types'
+import api from './routes/api'
+import { ChatPage, MemoryPage } from './ui/pages'
 
-const app = new Hono()
+const app = new Hono<{ Bindings: Bindings }>()
 
-app.use(renderer)
+// CORS for API/proxy (own origin in prod; permissive helps local dev tools).
+app.use('/v1/*', cors())
+app.use('/api/*', cors())
 
-app.get('/', (c) => {
-  return c.render(<h1>Hello!</h1>)
-})
+// Mount API + proxy routes.
+app.route('/', api)
+
+// ---- UI pages --------------------------------------------------------------
+app.get('/', (c) => c.redirect('/chat'))
+app.get('/chat', (c) => c.html(<ChatPage /> as unknown as string))
+app.get('/memory', (c) => c.html(<MemoryPage /> as unknown as string))
 
 export default app

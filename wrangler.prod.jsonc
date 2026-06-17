@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-hermes-agnt",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "./dist",
+
+  // Workers AI — fallback LLM (free) + embeddings (bge) for semantic recall
+  "ai": { "binding": "AI" },
+
+  // Raw memory store (source of truth for memory v1)
+  "kv_namespaces": [
+    { "binding": "HERMES_MEM", "id": "placeholder-create-with-wrangler-kv" }
+  ],
+
+  // Semantic recall (topK). Create: wrangler vectorize create hermes-memory-index --dimensions=1024 --metric=cosine
+  "vectorize": [
+    { "binding": "HERMES_VEC", "index_name": "hermes-memory-index" }
+  ],
+
+  // Web tool: Browser Rendering (Puppeteer fallback for JS-heavy pages)
+  "browser": { "binding": "BROWSER" }
+
+  // Secrets (set via `wrangler pages secret put`, never in this file):
+  //   PROXY_TOKEN          - gate for all /v1/* and /api/* endpoints
+  //   GROQ_API_KEY         - default LLM provider (Groq)
+  //   CLOUDFLARE_ACCOUNT_ID + CF_BROWSER_TOKEN - Browser Run REST /crawl
+  //   SUPABASE_URL + SUPABASE_SERVICE_KEY - optional relational archive (F10)
+}
