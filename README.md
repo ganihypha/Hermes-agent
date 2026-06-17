@@ -65,6 +65,7 @@ curl http://localhost:3000/api/health
 - **Tech Stack**: Hono + JSX + Vite + Wrangler + Tailwind CDN + Workers AI/KV/Vectorize/Browser.
 - **Production URL**: https://my-hermes-agnt.pages.dev
 - **Latest deploy**: https://4c1c208f.my-hermes-agnt.pages.dev
+- **GitHub**: https://github.com/ganihypha/Hermes-agent (branch `main`)
 - **Provisioned bindings (prod)**: KV `HERMES_MEM` (`8a114a83…`), Vectorize `hermes-memory-index` (768-d cosine), Workers AI, Browser Rendering.
 - **Secrets (prod)**: `PROXY_TOKEN` ✅ set (nilai tersimpan lokal di `.prod-proxy-token.txt`, gitignored).
 - **Health verified**: `/api/health` → `ai:true, kv:true, vectorize:true, browser:true` ✅
