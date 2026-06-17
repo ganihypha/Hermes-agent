@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-hermes-agnt",
+  // Lowered for local workerd compatibility (sandbox runtime max = 2026-05-03).
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "./dist",
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // LOCAL-DEV NOTE: AI + Vectorize + Browser bindings are commented out here so
+  // `wrangler pages dev --local` boots without a remote login. The app degrades
+  // gracefully (chat → Groq if key set; recall → []). The FULL production config
+  // (with ai/vectorize/browser) lives in `wrangler.prod.jsonc`. The deploy skill
+  // restores the full bindings before `wrangler pages deploy`.
+  // ─────────────────────────────────────────────────────────────────────────
+
+  // Raw memory store (source of truth for memory v1) — works fully in local mode.
+  "kv_namespaces": [
+    { "binding": "HERMES_MEM", "id": "placeholder-create-with-wrangler-kv" }
+  ]
+
+  // Production-only bindings (see wrangler.prod.jsonc):
+  //   "ai": { "binding": "AI" }
+  //   "vectorize": [ { "binding": "HERMES_VEC", "index_name": "hermes-memory-index" } ]
+  //   "browser": { "binding": "BROWSER" }
+
+  // Secrets (set via `wrangler pages secret put`, never in this file):
+  //   PROXY_TOKEN, GROQ_API_KEY, CLOUDFLARE_ACCOUNT_ID, CF_BROWSER_TOKEN,
+  //   SUPABASE_URL, SUPABASE_SERVICE_KEY
+}

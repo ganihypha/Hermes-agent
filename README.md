@@ -46,8 +46,9 @@
 - `skills/` — `sovereign-hermes-webui`, `sovereign-fable5-prompting` (prompt architect), `sovereign-capturekas-context` (paste-and-activate doctrine loader).
 
 ## 🚧 Not Yet Implemented
-- Real Cloudflare bindings provisioning (KV/Vectorize id real, secrets) → butuh deploy ke akun CF.
 - Tool-loop multi-step (crawl→summarize→save) terintegrasi penuh di UI.
+- Custom domain binding (opsional).
+- GROQ_API_KEY production secret (set jika ingin Groq sebagai default; tanpa itu app pakai Workers AI `@cf/*`).
 - CaptureKas niche surfaces (caption/tag/cluster) — fase berikutnya.
 
 ## ▶️ User Guide (lokal / sandbox)
@@ -57,10 +58,15 @@ npm run build
 pm2 start ecosystem.config.cjs   # wrangler pages dev dist --local (KV only locally)
 curl http://localhost:3000/api/health
 ```
-> Catatan lokal: binding `AI`/`Vectorize` butuh login CF (remote), jadi di sandbox app jalan dengan KV saja + degradasi anggun. Untuk dev lokal, `wrangler.jsonc` memakai `compatibility_date` yang didukung runtime lokal saat testing; config produksi memakai `2026-06-05` + semua binding.
+> Catatan lokal: binding `AI`/`Vectorize`/`Browser` butuh proxy remote (login CF), jadi di sandbox app jalan dengan KV saja + degradasi anggun. **`wrangler.jsonc` = config LOCAL-DEV** (KV only, binding remote dikomentari). **`wrangler.prod.jsonc` = config PRODUKSI** (semua binding + KV id real). Saat deploy, prod config di-swap ke `wrangler.jsonc`, lalu dikembalikan.
 
 ## 🚀 Deployment
-- **Platform**: Cloudflare Pages (project `my-hermes-agnt`).
+- **Platform**: Cloudflare Pages (project `my-hermes-agnt`, BYOK akun `ganihypha@gmail.com`).
 - **Tech Stack**: Hono + JSX + Vite + Wrangler + Tailwind CDN + Workers AI/KV/Vectorize/Browser.
-- **Status**: ✅ Build & curl-test PASS lokal · ⏳ Deploy CF Pages pending (BYOK token) · ⏳ GitHub push pending.
+- **Production URL**: https://my-hermes-agnt.pages.dev
+- **Latest deploy**: https://4c1c208f.my-hermes-agnt.pages.dev
+- **Provisioned bindings (prod)**: KV `HERMES_MEM` (`8a114a83…`), Vectorize `hermes-memory-index` (768-d cosine), Workers AI, Browser Rendering.
+- **Secrets (prod)**: `PROXY_TOKEN` ✅ set (nilai tersimpan lokal di `.prod-proxy-token.txt`, gitignored).
+- **Health verified**: `/api/health` → `ai:true, kv:true, vectorize:true, browser:true` ✅
+- **Status**: ✅ Deployed CF Pages (BYOK) · ✅ Build & curl-test PASS lokal & prod.
 - **Last Updated**: 2026-06-17

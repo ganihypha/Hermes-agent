@@ -1,4 +1,6 @@
 {
+  // PRODUCTION config — full bindings. Used by deploy (swapped into wrangler.jsonc
+  // at deploy time). KV id is the REAL namespace in the user's CF account.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "my-hermes-agnt",
   "compatibility_date": "2026-05-01",
@@ -10,10 +12,10 @@
 
   // Raw memory store (source of truth for memory v1)
   "kv_namespaces": [
-    { "binding": "HERMES_MEM", "id": "placeholder-create-with-wrangler-kv" }
+    { "binding": "HERMES_MEM", "id": "8a114a83951b40e7bb19d92f6ef3bc7a" }
   ],
 
-  // Semantic recall (topK). Create: wrangler vectorize create hermes-memory-index --dimensions=1024 --metric=cosine
+  // Semantic recall (topK). Index: hermes-memory-index (768-d, cosine)
   "vectorize": [
     { "binding": "HERMES_VEC", "index_name": "hermes-memory-index" }
   ],
@@ -22,8 +24,6 @@
   "browser": { "binding": "BROWSER" }
 
   // Secrets (set via `wrangler pages secret put`, never in this file):
-  //   PROXY_TOKEN          - gate for all /v1/* and /api/* endpoints
-  //   GROQ_API_KEY         - default LLM provider (Groq)
-  //   CLOUDFLARE_ACCOUNT_ID + CF_BROWSER_TOKEN - Browser Run REST /crawl
-  //   SUPABASE_URL + SUPABASE_SERVICE_KEY - optional relational archive (F10)
+  //   PROXY_TOKEN, GROQ_API_KEY, CLOUDFLARE_ACCOUNT_ID, CF_BROWSER_TOKEN,
+  //   SUPABASE_URL, SUPABASE_SERVICE_KEY
 }

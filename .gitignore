@@ -5,3 +5,4 @@ dist/
 *.log
 .DS_Store
 .pm2/
+.prod-proxy-token.txt
