@@ -133,7 +133,13 @@ api.get('/api/health', (c) => {
       groq: Boolean(c.env.GROQ_API_KEY),
       workersAiDefault: WORKERS_AI_DEFAULT
     },
-    supabase: supabaseConfigured(c.env)
+    supabase: supabaseConfigured(c.env),
+    externalSpaces: {
+      langchain: Boolean(c.env.HF_LANGCHAIN_URL),
+      langgraph: Boolean(c.env.HF_LANGGRAPH_URL),
+      crewai: Boolean(c.env.HF_CREWAI_URL),
+      n8n: Boolean(c.env.HF_N8N_URL)
+    }
   })
 })
 

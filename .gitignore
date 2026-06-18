@@ -6,3 +6,4 @@ dist/
 .DS_Store
 .pm2/
 .prod-proxy-token.txt
+.secrets.vault.local

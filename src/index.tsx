@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { Bindings } from './types'
 import api from './routes/api'
+import ext from './routes/ext'
 import { ChatPage, MemoryPage } from './ui/pages'
 
 const app = new Hono<{ Bindings: Bindings }>()
@@ -10,8 +11,9 @@ const app = new Hono<{ Bindings: Bindings }>()
 app.use('/v1/*', cors())
 app.use('/api/*', cors())
 
-// Mount API + proxy routes.
+// Mount API + proxy routes, plus the external orchestration router.
 app.route('/', api)
+app.route('/', ext)
 
 // ---- UI pages --------------------------------------------------------------
 app.get('/', (c) => c.redirect('/chat'))

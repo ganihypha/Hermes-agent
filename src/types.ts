@@ -17,6 +17,14 @@ export type Bindings = {
   // Optional Supabase archive (F10)
   SUPABASE_URL?: string
   SUPABASE_SERVICE_KEY?: string
+
+  // --- Optional external HF Spaces (dok 06/07/08) ---
+  // Each is a full https URL to the Space, e.g. https://<user>-hermes-crewai.hf.space
+  HF_LANGCHAIN_URL?: string
+  HF_LANGGRAPH_URL?: string
+  HF_CREWAI_URL?: string
+  HF_N8N_URL?: string
+  N8N_WEBHOOK_TOKEN?: string
 }
 
 export type MemoryEntry = {
